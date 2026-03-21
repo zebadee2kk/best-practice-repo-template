@@ -8,7 +8,8 @@ A **universal, AI-native** repository template designed for modern "Agentic" wor
 
 ## 🌟 Features
 - **Polyglot CI/CD**: Automatically detects `package.json` (Node.js) or `requirements.txt` (Python) and runs the correct pipeline.
-- **AI-Ready**: Includes `.cursorrules` and `docs/context/` to give generic and specific instructions to AI agents (Claude, Gemini, Copilot).
+- **AI-Ready**: Includes `.cursorrules` and `ai/` directory to give generic and specific instructions to AI agents (Claude, Gemini, Copilot, Perplexity, Codex).
+- **Multi-Agent Team Model**: Pre-configured team charter and playbook for orchestrating multiple AI agents (Opus, Sonnet, Haiku, Perplexity, Codex, Antigravity) with a human Director.
 - **Governance First**: Pre-configured Issue Templates, Security Policy, and Contributing Guide.
 
 ## 🚀 Quick Start
@@ -26,16 +27,21 @@ npm init -y
 
 **For Python / AI / ML:**
 ```bash
-pip install -r requirements.txt # (after creating one)
-# or
 touch requirements.txt
 # The CI pipeline will now automatically detect a Python project
 ```
 
+### 3. Set Up Your AI Team
 
-# Install dependencies (example)
-npm install
+```bash
+# Customise the team charter for your project
+# Replace all {{PLACEHOLDERS}} in:
+nano ai/AI_TEAM.md
+nano ai/AI_CONTEXT.md
+nano ai/AI_RULES.md
 ```
+
+See the [AI Team Playbook](./ai/AI_TEAM_PLAYBOOK.md) for a full explanation of the multi-agent model.
 
 ## 📖 Documentation
 
@@ -44,6 +50,25 @@ npm install
 - [Usage](#usage)
 - [Architecture](./docs/playbooks/architecture.md)
 - [Roadmap](./ROADMAP.md)
+
+## 🤖 AI Team Model
+
+This template includes a battle-tested pattern for orchestrating multiple AI agents on a single project:
+
+| Agent | Role |
+|-------|------|
+| **You** | Director & Human-in-the-Loop |
+| **Perplexity** | Project Manager & Lead Research |
+| **Opus** | Architect |
+| **Sonnet** | Senior Engineer |
+| **Haiku** | Engineer |
+| **Codex** | Security & Code Review |
+| **Antigravity** | UI/UX & Design |
+
+**Key principle**: The repo is shared memory. Agents communicate via commits, docs, and issues — not via a shared chat thread.
+
+→ [Full team charter template](./ai/AI_TEAM.md)  
+→ [Why this model works](./ai/AI_TEAM_PLAYBOOK.md)
 
 ## 🤝 Contributing
 
