@@ -1,0 +1,15 @@
+# Normalize line endings
+* text=auto
+
+# Keep shell scripts with LF
+*.sh text eol=lf
+
+# Keep YAML with LF
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Keep Python with LF
+*.py text eol=lf
+
+# Keep Markdown with LF
+*.md text eol=lf
