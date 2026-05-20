@@ -1,0 +1,101 @@
+name: GitHub Repository Audit
+
+on:
+  schedule:
+    # Run the first day of each month at 00:00 UTC
+    - cron: '0 0 1 * *'
+
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout toolkit
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run audit
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        python scripts/github_audit.py
+        ls -lah github_audit_report.json
+
+    - name: Display audit summary
+      run: |
+        python << 'EOF'
+        import json
+        with open('github_audit_report.json', 'r') as f:
+            report = json.load(f)
+
+        summary = report['summary']
+        print("\n📊 AUDIT SUMMARY")
+        print("="*50)
+        print(f"Total Repositories: {summary['total_repositories']}")
+        print(f"\n📚 Documentation:")
+        print(f"  README: {summary['documentation']['with_readme']}/{summary['total_repositories']}")
+        print(f"  License: {summary['documentation']['with_license']}/{summary['total_repositories']}")
+        print(f"  Security: {summary['documentation']['with_security_policy']}/{summary['total_repositories']}")
+        print(f"\n🔒 Security:")
+        print(f"  Branch Protection: {summary['security']['with_branch_protection']}/{summary['total_repositories']}")
+        print(f"  PR Reviews: {summary['security']['with_pr_reviews']}/{summary['total_repositories']}")
+        print("="*50)
+        EOF
+
+    - name: Upload audit report
+      uses: actions/upload-artifact@v3
+      with:
+        name: audit-report-${{ github.run_number }}
+        path: github_audit_report.json
+        retention-days: 90
+
+    - name: Create issue for missing items
+      uses: actions/github-script@v6
+      if: failure() || success()  # Always run
+      with:
+        script: |
+          const fs = require('fs');
+          const report = JSON.parse(fs.readFileSync('github_audit_report.json', 'utf8'));
+          const missing = report.summary.missing_documentation;
+
+          let body = '## 📋 GitHub Audit Report\n\n';
+          body += `**Audit Date**: ${new Date().toISOString().split('T')[0]}\n\n`;
+
+          body += '### Missing Documentation\n';
+          if (missing.no_readme.length > 0) {
+            body += `- **README**: ${missing.no_readme.join(', ')}\n`;
+          }
+          if (missing.no_license.length > 0) {
+            body += `- **License**: ${missing.no_license.join(', ')}\n`;
+          }
+          if (missing.no_security_policy.length > 0) {
+            body += `- **Security Policy**: ${missing.no_security_policy.join(', ')}\n`;
+          }
+          if (missing.no_description.length > 0) {
+            body += `- **Description**: ${missing.no_description.join(', ')}\n`;
+          }
+
+          body += '\n### Statistics\n';
+          body += `- Total Repositories: ${report.summary.total_repositories}\n`;
+          body += `- With README: ${report.summary.documentation.with_readme}\n`;
+          body += `- With License: ${report.summary.documentation.with_license}\n`;
+          body += `- With Branch Protection: ${report.summary.security.with_branch_protection}\n`;
+
+          github.rest.issues.create({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            title: `🔍 GitHub Repository Audit - ${new Date().toISOString().split('T')[0]}`,
+            body: body,
+            labels: ['audit', 'documentation']
+          });
