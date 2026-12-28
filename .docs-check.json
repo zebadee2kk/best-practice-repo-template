@@ -1,0 +1,11 @@
+{
+  "comment": "Settings for scripts/docs_check.py. The excluded files are copies and templates with placeholder links.",
+  "exclude": [
+    "common-vscode-repo/templates/*",
+    "common-vscode-repo/SOURCE-README-LEGACY.md",
+    "ops/monitoring.md"
+  ],
+  "authorities": {
+    "agent entry point": "CLAUDE.md"
+  }
+}

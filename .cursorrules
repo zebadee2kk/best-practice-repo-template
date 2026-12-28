@@ -1,5 +1,7 @@
 # AI Agent Instructions & Repo Context
 
+Start at `CLAUDE.md`, the entry point for every AI agent. This file adds code conventions.
+
 This file serves as a guide for AI agents (Claude, Gemini, Antigravity, Copilot, etc.) interacting with this repository.
 
 ## 🧠 Repository Context

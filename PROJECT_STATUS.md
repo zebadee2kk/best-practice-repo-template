@@ -1,5 +1,9 @@
 # Project Status — <repo-name>
 
+**Owner:** <owner>  
+**Status:** <active, paused or closed>  
+**Last checked:** <YYYY-MM-DD>
+
 > ⚠️ **This is a template file.** Fill in the sections below and remove this notice.
 
 ## Current Status

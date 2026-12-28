@@ -1,6 +1,6 @@
 # AI Context — <repo-name>
 
-> **Read this first.** This file tells any AI assistant exactly what this repository is, what it does, and how to work with it effectively.
+> Start at [`CLAUDE.md`](../CLAUDE.md), the entry point. This file tells any AI assistant exactly what this repository is, what it does, and how to work with it effectively.
 >
 > ⚠️ **This is a template file.** Replace all `<placeholder>` values and remove this notice when using.
 
