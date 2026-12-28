@@ -1,0 +1,3 @@
+# Known findings of docs_check.py. Remove a line when you fix it; do not add by hand.
+metadata|PROJECT_STATUS.md|no last-checked date
+metadata|ROADMAP.md|no last-checked date

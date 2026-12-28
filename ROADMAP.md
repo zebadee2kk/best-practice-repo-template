@@ -1,5 +1,9 @@
 # Project Roadmap
 
+**Owner:** <owner>  
+**Status:** <active, paused or closed>  
+**Last checked:** <YYYY-MM-DD>
+
 Our vision for the future of this project.
 
 ## 🟢 Phase 1: Foundation (Current)
